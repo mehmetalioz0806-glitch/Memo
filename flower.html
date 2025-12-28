@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çiçek</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at bottom, #020111 0%, #000000 60%);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* ÇİÇEK */
+.flower {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  animation: grow 3s ease-out forwards;
+}
+
+.petal {
+  position: absolute;
+  width: 50px;
+  height: 80px;
+  background: linear-gradient(to top, #ff69b4, #ffc0cb);
+  border-radius: 50% 50% 0 0;
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: petalGrow 2s ease-out forwards;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); animation-delay: 0.2s; }
+.petal:nth-child(2) { transform: rotate(60deg); animation-delay: 0.4s; }
+.petal:nth-child(3) { transform: rotate(120deg); animation-delay: 0.6s; }
+.petal:nth-child(4) { transform: rotate(180deg); animation-delay: 0.8s; }
+.petal:nth-child(5) { transform: rotate(240deg); animation-delay: 1s; }
+.petal:nth-child(6) { transform: rotate(300deg); animation-delay: 1.2s; }
+
+.center {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #fffacd;
+  border-radius: 50%;
+  top: 45px;
+  left: 45px;
+  box-shadow: 0 0 15px #fff;
+}
+
+/* YAZI */
+.name {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px #ffb6c1, 0 0 20px #ff69b4;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* ANİMASYONLAR */
+@keyframes petalGrow {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(var(--r));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r));
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.4;
+    text-shadow: 0 0 5px #fff;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower">
+  <div class="petal" style="--r:0deg"></div>
+  <div class="petal" style="--r:60deg"></div>
+  <div class="petal" style="--r:120deg"></div>
+  <div class="petal" style="--r:180deg"></div>
+  <div class="petal" style="--r:240deg"></div>
+  <div class="petal" style="--r:300deg"></div>
+  <div class="center"></div>
+</div>
+
+<div class="name">Mehmet</div>
+
+</body>
+</html>
